@@ -1,0 +1,6 @@
+[workspace]
+resolver = "3"
+members = ["babylon_native_sys", "babylon_native"]
+
+[workspace.dependencies]
+git2 = { version = "0.21.0", features = ["https"] }

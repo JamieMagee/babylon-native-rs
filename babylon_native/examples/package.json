@@ -1,0 +1,9 @@
+{
+  "name": "babylon_native-examples",
+  "version": "0.0.1",
+  "private": true,
+  "description": "JS assets for the babylon_native Rust examples, sourced from npm exactly like the BabylonNative sample apps (Apps/package.json). Run `npm install` here, then `cargo run --example trivial_scene`.",
+  "dependencies": {
+    "babylonjs": "^9.15.0"
+  }
+}

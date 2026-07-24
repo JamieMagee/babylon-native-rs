@@ -1,0 +1,13 @@
+[package]
+name = "babylon_native_sys"
+version = "0.1.0-fcfda74"
+edition = "2024"
+
+[dependencies]
+cxx = "1.0.198"
+windows-sys = { version = "0.61.2", features = ["Win32"] }
+
+[build-dependencies]
+cc = "1.3.0"
+cxx-build = "1.0.198"
+git2 = { workspace = true }
