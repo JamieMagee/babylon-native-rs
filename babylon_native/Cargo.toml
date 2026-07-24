@@ -1,7 +1,17 @@
 [package]
 name = "babylon_native"
 version = "0.1.0"
-edition = "2024"
+description = "Safe, idiomatic Rust bindings for BabylonNative: runtime, scripting, D3D11 device, and a Node-API JavaScript bridge."
+keywords = ["babylon", "babylonjs", "rendering", "graphics", "gamedev"]
+categories = ["rendering", "game-development", "api-bindings"]
+documentation = "https://microsoft.github.io/babylon-native-rs/babylon_native/"
+readme = "README.md"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
 
 [dependencies]
 babylon_native_sys = { path = "../babylon_native_sys" }

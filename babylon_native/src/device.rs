@@ -27,14 +27,18 @@ pub struct Device {
 impl Device {
     /// Construct a `Device` from host-owned D3D11 interfaces.
     ///
-    /// * `window` — an `HWND` (pass `HWND::default()` for none).
-    /// * `d3d_device` — the `ID3D11Device` to render with.
-    /// * `back_buffer_color` — the color back buffer (`ID3D11RenderTargetView`).
+    /// * `window` — an [`HWND`] (pass `HWND::default()` for none).
+    /// * `d3d_device` — the [`ID3D11Device`] to render with.
+    /// * `back_buffer_color` — the color back buffer ([`ID3D11RenderTargetView`]).
     /// * `back_buffer_depth_stencil` — an optional depth/stencil back buffer; `None` lets Babylon
     ///   create its own.
     ///
     /// The interfaces are retained for the device's lifetime, so the caller may drop its own
     /// references afterwards (they are ref-counted).
+    ///
+    /// [`HWND`]: https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Foundation/struct.HWND.html
+    /// [`ID3D11Device`]: https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Graphics/Direct3D11/struct.ID3D11Device.html
+    /// [`ID3D11RenderTargetView`]: https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Graphics/Direct3D11/struct.ID3D11RenderTargetView.html
     pub fn new(
         window: HWND,
         d3d_device: ID3D11Device,
@@ -74,11 +78,13 @@ impl Device {
 
     /// Repoint Babylon at a new back buffer (host swap-chain resize / attach-detach).
     ///
-    /// * `back_buffer_color` — the new color back buffer (`ID3D11RenderTargetView`).
+    /// * `back_buffer_color` — the new color back buffer ([`ID3D11RenderTargetView`]).
     /// * `back_buffer_depth_stencil` — an optional new depth/stencil back buffer.
     ///
     /// The new interfaces are retained (and the previous ones released) once Babylon points at
     /// them.
+    ///
+    /// [`ID3D11RenderTargetView`]: https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Graphics/Direct3D11/struct.ID3D11RenderTargetView.html
     pub fn update_back_buffer(
         &mut self,
         back_buffer_color: ID3D11RenderTargetView,

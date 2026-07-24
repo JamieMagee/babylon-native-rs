@@ -1,7 +1,18 @@
 [package]
 name = "babylon_native_sys"
 version = "0.1.0-fcfda74"
-edition = "2024"
+description = "Low-level -sys bindings to BabylonNative (cxx shim + Node-API C ABI). Prefer the safe `babylon_native` crate."
+keywords = ["babylon", "babylonjs", "ffi", "bindings", "sys"]
+categories = ["external-ffi-bindings", "rendering"]
+documentation = "https://microsoft.github.io/babylon-native-rs/babylon_native_sys/"
+readme = "README.md"
+links = "babylonnative"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
 
 [dependencies]
 cxx = "1.0.198"

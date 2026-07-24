@@ -143,15 +143,20 @@ mod ffi {
         type Device;
 
         /// Construct a `Device`. All handles are passed as raw pointer addresses (`usize`) to
-        /// D3D11 COM objects (or an `HWND` for `window`), because cxx cannot express `*mut
-        /// c_void` directly: `d3d_device` is an `ID3D11Device*`, `back_buffer_color` an
-        /// `ID3D11RenderTargetView*`, `back_buffer_depth_stencil` an `ID3D11DepthStencilView*`
+        /// D3D11 COM objects (or an [`HWND`] for `window`), because cxx cannot express `*mut
+        /// c_void` directly: `d3d_device` is an [`ID3D11Device`]`*`, `back_buffer_color` an
+        /// [`ID3D11RenderTargetView`]`*`, `back_buffer_depth_stencil` an [`ID3D11DepthStencilView`]`*`
         /// (may be 0 → Babylon creates its own depth/stencil).
         ///
         /// # Safety
         /// The addresses must be valid D3D11 objects of the stated types (e.g. obtained from
         /// `windows`/`windows-sys`), and must outlive the `Device` (or be replaced via
         /// `device_update_back_buffer`).
+        ///
+        /// [`HWND`]: https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Foundation/struct.HWND.html
+        /// [`ID3D11Device`]: https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Graphics/Direct3D11/struct.ID3D11Device.html
+        /// [`ID3D11RenderTargetView`]: https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Graphics/Direct3D11/struct.ID3D11RenderTargetView.html
+        /// [`ID3D11DepthStencilView`]: https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Graphics/Direct3D11/struct.ID3D11DepthStencilView.html
         unsafe fn device_new(
             window: usize,
             d3d_device: usize,
@@ -163,11 +168,14 @@ mod ffi {
         ) -> UniquePtr<Device>;
 
         /// Repoint Babylon at a new back buffer (host swap-chain resize / attach-detach).
-        /// `back_buffer_color` is an `ID3D11RenderTargetView*` address; `back_buffer_depth_stencil`
-        /// an `ID3D11DepthStencilView*` address (may be 0).
+        /// `back_buffer_color` is an [`ID3D11RenderTargetView`]`*` address; `back_buffer_depth_stencil`
+        /// an [`ID3D11DepthStencilView`]`*` address (may be 0).
         ///
         /// # Safety
         /// Same contract as [`device_new`] for the two addresses.
+        ///
+        /// [`ID3D11RenderTargetView`]: https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Graphics/Direct3D11/struct.ID3D11RenderTargetView.html
+        /// [`ID3D11DepthStencilView`]: https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Graphics/Direct3D11/struct.ID3D11DepthStencilView.html
         unsafe fn device_update_back_buffer(
             device: Pin<&mut Device>,
             back_buffer_color: usize,
